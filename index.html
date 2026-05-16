@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taniska's Magical Storybook</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght=600;900&display=swap');
+
+        :root {
+            --bubblegum-pink: #ff85a1;
+            --magic-purple: #b5179e;
+            --sky-blue: #4cc9f0;
+            --gold: #ffb703;
+            --apple-green: #70e000;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #f0e6ff 50%, #e8f1ff 100%);
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1200px;
+        }
+
+        /* Ambient Sparkles & Background Magic */
+        .sparkle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+                radial-gradient(circle at 75% 15%, rgba(255, 183, 3, 0.4) 2px, transparent 2px),
+                radial-gradient(circle at 85% 70%, rgba(255, 77, 109, 0.5) 2px, transparent 2px);
+            background-size: 100px 100px;
+        }
+
+        /* 3D Master Environment */
+        .storybook-scene {
+            position: relative;
+            transform-style: preserve-3d;
+            width: 100%;
+            max-width: 550px;
+            z-index: 2;
+        }
+
+        /* Main Book Wrapper */
+        .book-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 35px;
+            box-shadow: 
+                0 30px 60px rgba(255, 117, 143, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.6);
+            border: 6px solid #fff;
+            outline: 6px solid var(--bubblegum-pink);
+            text-align: center;
+            transform: translateZ(40px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .book-container:hover {
+            transform: translateZ(60px) rotateX(3deg) rotateY(-2deg);
+        }
+
+        /* Big Kid-Friendly Image Frame */
+        .avatar-frame {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 30px auto;
+            transform-style: preserve-3d;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 40px; 
+            object-fit: cover;
+            border: 6px solid white;
+            box-sizing: border-box;
+            box-shadow: 0 15px 30px rgba(255, 77, 109, 0.35);
+            transform: translateZ(30px) rotate(-3deg);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar-frame:hover .avatar-img {
+            transform: translateZ(45px) rotate(5deg) scale(1.05);
+        }
+
+        .rainbow-ring {
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            background: linear-gradient(45deg, #ff4d6d, #ffb703, #70e000, #4cc9f0, #b5179e);
+            border-radius: 46px;
+            z-index: -1;
+            animation: rotateGlow 8s linear infinite;
+        }
+
+        /* Interactive Story Cards */
+        .story-card {
+            display: block;
+            background: #fff;
+            margin: 16px 0;
+            padding: 18px 25px;
+            border-radius: 24px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #333;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.04);
+            border: 2px solid #f0e6ff;
+            transform: translateZ(20px);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Fun Pop-out Animation on Hover or Tap */
+        .story-card:hover {
+            transform: translateZ(40px) scale(1.04);
+            box-shadow: 0 15px 25px rgba(255, 133, 161, 0.25);
+            background: #fffdf7;
+        }
+
+        /* Thanks Card Specific Styles */
+        .thanks-card {
+            background: linear-gradient(135deg, #fff0f3 0%, #ffe5ec 100%);
+            border: 2px dashed var(--bubblegum-pink);
+            color: #ff4d6d;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            margin-top: 25px;
+        }
+
+        .thanks-card:hover {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+        }
+
+        /* Distinctive Magic Highlight Badges */
+        .badge {
+            font-family: 'Fredoka One', cursive;
+            padding: 4px 16px;
+            border-radius: 15px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+            color: white;
+            transform: rotate(-1deg);
+        }
+
+        .b-pink   { background: linear-gradient(135deg, #ff4d6d, #ff758f); }
+        .b-blue   { background: linear-gradient(135deg, #3a86ff, #4cc9f0); }
+        .b-purple { background: linear-gradient(135deg, #7209b7, #b5179e); }
+        .b-green  { background: linear-gradient(135deg, #38b000, #70e000); }
+        .b-orange { background: linear-gradient(135deg, #f77f00, #fcbf49); }
+
+        /* Oversized Animated Love Text */
+        .love-mega {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: #ff006e;
+            display: inline-block;
+            animation: jump 1s infinite alternate cubic-bezier(0.175, 0.885, 0.32, 1.2);
+            text-shadow: 3px 3px 0px #ffe5ec;
+        }
+
+        /* Fluttering Butterflies */
+        .magic-butterfly {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            pointer-events: none;
+            z-index: 10;
+            transform-style: preserve-3d;
+        }
+
+        .magic-butterfly::before, .magic-butterfly::after {
+            content: '🦋';
+            position: absolute;
+            font-size: 35px;
+            top: 0; left: 0;
+        }
+
+        .magic-butterfly::before {
+            animation: wingLeft 0.15s infinite alternate ease-in-out;
+        }
+
+        /* Butterfly 8D flight trajectories */
+        .bf1 { top: -5%; left: 10%; animation: orbitOne 12s infinite linear; }
+        .bf2 { bottom: -5%; right: 10%; animation: orbitTwo 15s infinite linear; }
+
+        /* Animation Keyframe Profiles */
+        @keyframes rotateGlow {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes jump {
+            0% { transform: translateY(0) scale(1) rotate(-2deg); }
+            100% { transform: translateY(-8px) scale(1.15) rotate(4deg); }
+        }
+
+        @keyframes wingLeft {
+            0% { transform: scaleX(0.2) rotateY(0deg); }
+            100% { transform: scaleX(1.1) rotateY(35deg); }
+        }
+
+        @keyframes orbitOne {
+            0% { transform: translate3d(0, 0, 50px) rotate(0deg); }
+            33% { transform: translate3d(140px, -60px, 80px) rotate(45deg); }
+            66% { transform: translate3d(280px, 40px, 30px) rotate(-30deg); }
+            100% { transform: translate3d(420px, -20px, 50px) rotate(10deg); }
+        }
+
+        @keyframes orbitTwo {
+            0% { transform: translate3d(0, 0, 60px) scale(0.8); }
+            50% { transform: translate3d(-200px, -120px, 100px) scale(1.2); }
+            100% { transform: translate3d(-400px, -40px, 60px) scale(0.8); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sparkle-bg"></div>
+
+<div class="storybook-scene">
+    <!-- Fluttering Butterflies -->
+    <div class="magic-butterfly bf1"></div>
+    <div class="magic-butterfly bf2"></div>
+
+    <div class="book-container">
+        
+        <!-- Big Picture Frame -->
+        <div class="avatar-frame">
+            <div class="rainbow-ring"></div>
+            <img class="avatar-img" src="https://lh3.googleusercontent.com/d/1zmpKDlSoP0d-scjEYX-wuqIl7EPXjI6f" alt="Taniska">
+        </div>
+
+        <!-- Story Sentences -->
+        <div class="story-card">
+            Hello <span class="badge b-pink">everyone</span>! ✨
+        </div>
+
+        <div class="story-card">
+            My name is <span class="badge b-purple">Taniska Mondal</span>. 🌸
+        </div>
+
+        <div class="story-card">
+            I am <span class="badge b-blue">five years old</span>. 🎈
+        </div>
+
+        <div class="story-card">
+            My father is <span class="badge b-pink">Subrata Mondal</span>. 👨‍✈️
+        </div>
+
+        <div class="story-card">
+            He lives in <span class="badge b-green">abroad</span>. ✈️🌍
+        </div>
+
+        <div class="story-card">
+            My mother name is <span class="badge b-purple">Zara Mondal</span>. 💖
+        </div>
+
+        <div class="story-card">
+            She <span class="badge b-orange">helps me</span> with everything. 📚
+        </div>
+
+        <div class="story-card">
+            I <span class="love-mega">love</span> my family very much! 🥰
+        </div>
+
+        <!-- Outro Greeting Card -->
+        <div class="story-card thanks-card">
+            Thanks for listening! ✨👋
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
